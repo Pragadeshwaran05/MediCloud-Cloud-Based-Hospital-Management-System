@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="booking-page">
+
+    <div class="booking-container">
+
+        <div class="booking-header">
+            <span class="section-badge">BOOK APPOINTMENT</span>
+
+            <h1>Book Your Appointment</h1>
+
+            <p>
+                Schedule an appointment with
+                Dr. {{ doctor.user.username }}
+            </p>
+        </div>
+
+        <div class="doctor-booking-info">
+            <h3>Dr. {{ doctor.user.username }}</h3>
+            <p>{{ doctor.specialization }}</p>
+            <span>
+                {{ doctor.experience_years }} Years Experience
+            </span>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="booking-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="booking-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="appointment_date">Appointment Date</label>
+                <input
+                    type="date"
+                    id="appointment_date"
+                    name="appointment_date"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="appointment_time">Appointment Time</label>
+                <input
+                    type="time"
+                    id="appointment_time"
+                    name="appointment_time"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Reason for Visit</label>
+                <textarea
+                    id="reason"
+                    name="reason"
+                    placeholder="Describe the reason for your appointment..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" class="book-submit-btn">
+                Confirm Appointment →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

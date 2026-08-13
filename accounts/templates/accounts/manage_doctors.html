@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Doctors | MediCloud{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">Manage Doctors</h1>
+            <p class="text-muted mb-0">
+                View and manage all doctors in the hospital.
+            </p>
+        </div>
+
+        <a href="{% url 'admin:doctors_doctor_add' %}" class="btn btn-primary">
+            + Add Doctor
+        </a>
+    </div>
+
+
+    <!-- Doctors Table -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            {% if doctors %}
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Profile</th>
+                            <th>Doctor Name</th>
+                            <th>Specialization</th>
+                            <th>Phone</th>
+                            <th>Experience</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for doctor in doctors %}
+                        <tr>
+
+                            <!-- Profile Image -->
+                            <td>
+                                {% if doctor.profile_image %}
+                                    <img src="{{ doctor.profile_image.url }}"
+                                         alt="{{ doctor.user.username }}"
+                                         width="50"
+                                         height="50"
+                                         class="rounded-circle">
+                                {% else %}
+                                    <span class="fs-3">👨‍⚕️</span>
+                                {% endif %}
+                            </td>
+
+                            <!-- Name -->
+                            <td class="fw-semibold">
+                                {{ doctor.user.username }}
+                            </td>
+
+                            <!-- Specialization -->
+                            <td>
+                                {{ doctor.specialization }}
+                            </td>
+
+                            <!-- Phone -->
+                            <td>
+                                {{ doctor.phone }}
+                            </td>
+
+                            <!-- Experience -->
+                            <td>
+                                {{ doctor.experience_years }} Years
+                            </td>
+
+                            <!-- Action -->
+                            <td>
+                                <a href="{% url 'admin:doctors_doctor_change' doctor.id %}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                </a>
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-5">
+                <h4>No Doctors Available</h4>
+                <p class="text-muted">
+                    Add your first doctor to get started.
+                </p>
+
+                <a href="{% url 'admin:doctors_doctor_add' %}"
+                   class="btn btn-primary">
+                    + Add First Doctor
+                </a>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

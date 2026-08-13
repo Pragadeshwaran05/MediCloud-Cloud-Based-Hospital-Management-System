@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">Admin Dashboard</h1>
+            <p class="text-muted">
+                Manage your MediCloud hospital system from one place.
+            </p>
+        </div>
+
+        <a href="{% url 'admin:index' %}" class="btn btn-dark">
+            Django Admin
+        </a>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4 text-center">
+                <h5 class="text-muted">Total Doctors</h5>
+                <h2 class="fw-bold text-primary">
+                    {{ total_doctors }}
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4 text-center">
+                <h5 class="text-muted">Total Patients</h5>
+                <h2 class="fw-bold text-success">
+                    {{ total_patients }}
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4 text-center">
+                <h5 class="text-muted">Total Appointments</h5>
+                <h2 class="fw-bold text-warning">
+                    {{ total_appointments }}
+                </h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Management -->
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>👨‍⚕️ Doctors</h4>
+                <p class="text-muted">
+                    Add and manage doctors in your hospital.
+                </p>
+
+                <a href="{% url 'manage_doctors' %}" class="btn btn-primary">
+    Manage Doctors
+</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>🧑 Patients</h4>
+                <p class="text-muted">
+                    View registered patient information.
+                </p>
+
+                <a href="#" class="btn btn-success">
+                    Manage Patients
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h4>📅 Appointments</h4>
+                <p class="text-muted">
+                    View and manage hospital appointments.
+                </p>
+
+                <a href="#" class="btn btn-warning">
+                    Manage Appointments
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

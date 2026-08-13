@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="doctor-page">
+    <div class="doctor-header">
+        <span class="section-badge">OUR SPECIALISTS</span>
+        <h1>Find the Right Doctor</h1>
+        <p>Explore our healthcare specialists and book your appointment easily.</p>
+    </div>
+
+    <div class="doctor-grid">
+
+        {% for doctor in doctors %}
+        <div class="doctor-card">
+
+            {% if doctor.profile_image %}
+                <img src="{{ doctor.profile_image.url }}"
+                     alt="{{ doctor.name }}"
+                     class="doctor-image">
+            {% else %}
+                <div class="doctor-placeholder">
+                    👨‍⚕️
+                </div>
+            {% endif %}
+
+            <div class="doctor-info">
+               <h3>Dr. {{ doctor.user.username }}</h3>
+
+                <p class="specialization">
+                    {{ doctor.specialization }}
+                </p>
+
+                <p class="experience">
+    {{ doctor.experience_years }} Years Experience
+</p>
+
+                <a href="{% url 'appointments:book_appointment' doctor.id %}" class="book-doctor-btn">
+    Book Appointment
+</a>
+            </div>
+
+        </div>
+        {% empty %}
+
+        <div class="no-doctors">
+            <h3>No doctors available yet</h3>
+            <p>Doctors added by the administrator will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

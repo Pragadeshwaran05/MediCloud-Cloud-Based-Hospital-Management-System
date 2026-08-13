@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="appointments-page">
+
+    <div class="appointments-container">
+
+        <div class="appointments-header">
+            <span class="section-badge">MY APPOINTMENTS</span>
+            <h1>Your Appointments</h1>
+            <p>View and manage all your booked appointments.</p>
+        </div>
+
+        <!-- Success / Error Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="booking-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+        {% if appointments %}
+
+            <div class="appointments-list">
+
+                {% for appointment in appointments %}
+
+                <div class="appointment-card">
+
+                    <!-- Doctor Information -->
+                    <div class="appointment-doctor">
+
+                        <div class="doctor-icon">
+                            👨‍⚕️
+                        </div>
+
+                        <div>
+                            <h3>
+                                Dr. {{ appointment.doctor.user.username }}
+                            </h3>
+
+                            <p>
+                                {{ appointment.doctor.specialization }}
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Appointment Details -->
+                    <div class="appointment-details">
+
+                        <div class="detail-item">
+                            <span class="detail-label">DATE</span>
+                            <strong>
+                                {{ appointment.appointment_date }}
+                            </strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">TIME</span>
+                            <strong>
+                                {{ appointment.appointment_time }}
+                            </strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">REASON</span>
+                            <strong>
+                                {{ appointment.reason }}
+                            </strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">STATUS</span>
+
+                            <span class="status-badge status-{{ appointment.status }}">
+                                {{ appointment.get_status_display }}
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Cancel Button: Only for Pending Appointments -->
+                    {% if appointment.status == "pending" %}
+
+                    <form
+                        method="POST"
+                        action="{% url 'appointments:cancel_appointment' appointment.id %}"
+                        class="cancel-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="cancel-appointment-btn"
+                        >
+                            Cancel Appointment
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <!-- Empty State -->
+            <div class="no-appointments">
+
+                <div class="empty-icon">
+                    📅
+                </div>
+
+                <h2>No Appointments Yet</h2>
+
+                <p>
+                    You haven't booked any appointments yet.
+                </p>
+
+                <a
+                    href="{% url 'doctor_list' %}"
+                    class="browse-doctors-btn"
+                >
+                    Browse Doctors →
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

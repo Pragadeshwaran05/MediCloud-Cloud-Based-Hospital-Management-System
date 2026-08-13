@@ -1,16 +1,24 @@
-# Virtual environment
+# Virtual environments
 venv/
 env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
 
 # Python cache
 __pycache__/
 *.py[cod]
+*.py[codz]
+*$py.class
 
 # Django database
 db.sqlite3
+db.sqlite3-journal
 
 # Environment variables
 .env
+.envrc
 
 # Static collected files
 staticfiles/
@@ -20,3 +28,47 @@ media/
 
 # VS Code
 .vscode/
+
+# Logs
+*.log
+pip-log.txt
+
+# Build / distribution
+build/
+dist/
+downloads/
+*.egg-info/
+.eggs/
+*.egg
+wheels/
+share/python-wheels/
+
+# Testing / coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.pytest_cache/
+.cache/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE files
+.idea/
+.spyderproject
+.spyproject
+.ropeproject
+
+# OS temporary files
+*.pid
+*.rdb
+*.aof
+
+# Temporary files
+tempCodeRunnerFile.py
+
+# Streamlit secrets
+.streamlit/secrets.toml
